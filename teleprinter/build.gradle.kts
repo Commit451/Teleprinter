@@ -3,9 +3,9 @@ import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.SourcesJar
 
 plugins {
-    id("com.android.library")
-    id("org.jetbrains.dokka")
-    id("com.vanniktech.maven.publish")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.dokka)
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 group = providers.gradleProperty("GROUP").get()
@@ -30,9 +30,9 @@ android {
 }
 
 dependencies {
-    api("androidx.appcompat:appcompat:1.7.1")
-    api("androidx.lifecycle:lifecycle-common:2.11.1")
-    testImplementation("junit:junit:4.13.2")
+    api(libs.appcompat.legacy)
+    api(libs.lifecycle.common)
+    testImplementation(libs.junit)
 }
 
 mavenPublishing {
