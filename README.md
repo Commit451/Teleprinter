@@ -1,62 +1,9 @@
 # Teleprinter
+
 The missing Android keyboard API
 
-[![Build Status](https://travis-ci.org/Commit451/Teleprinter.svg?branch=master)](https://travis-ci.org/Commit451/Teleprinter)
-[![](https://jitpack.io/v/Commit451/Teleprinter.svg)](https://jitpack.io/#Commit451/Teleprinter)
-
-## Usage
-```kotlin
-//this == AppCompatActivity
-val teleprinter = Teleprinter(this)
-teleprinter.showKeyboard(edittext)
-//later...
-teleprinter.hideKeyboard()
-//alternatively...
-teleprinter.toggleKeyboard()
-```
-You can add listeners too:
-```kotlin
-teleprinter.addOnKeyboardOpenedListener {
-    Toast.makeText(this, "Keyboard opened", Toast.LENGTH_SHORT)
-            .show()
-}
-```
-and
-```kotlin
-teleprinter.addOnKeyboardClosedListener {
-    Toast.makeText(this, "Keyboard closed", Toast.LENGTH_SHORT)
-            .show()
-}
-```
-
-## Dependency
-```
-allprojects {
-   repositories {
-      ...
-      maven { url 'https://jitpack.io' }
-	}
-}
-```
-then: 
-```
-implementation("com.github.Commit451:Teleprinter:2.2.0")
-```
-Teleprinter also requires Java 8 bytecode. To enable, add the following to your build.gradle:
-```
-android {
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-}
-
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
-}
-```
+[![Build](https://github.com/Commit451/Teleprinter/actions/workflows/ci.yml/badge.svg)](https://github.com/Commit451/Teleprinter/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/com.commit451/teleprinter.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.commit451/teleprinter)
 
 ## Note
 It is worth noting that this library is a "hack" around a lack of an official keyboard API from Google,
