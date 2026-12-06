@@ -13,10 +13,15 @@ version = providers.gradleProperty("VERSION_NAME").get()
 
 android {
     namespace = "com.commit451.teleprinter"
-    compileSdk = 37
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
-        minSdk = 21
+        // AppCompat 1.8 requires API 23.
+        minSdk = libs.versions.libraryMinSdk.get().toInt()
     }
 
     compileOptions {
@@ -29,8 +34,14 @@ android {
     }
 }
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(libs.versions.javaToolchain.get().toInt())
+    }
+}
+
 dependencies {
-    api(libs.appcompat.legacy)
+    api(libs.appcompat)
     api(libs.lifecycle.common)
     testImplementation(libs.junit)
 }
